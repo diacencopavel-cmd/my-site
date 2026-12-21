@@ -1,0 +1,97 @@
+/* Цвета сайта. Поменяй их здесь, и изменится вся страница */
+:root {
+  --page: #d9e2df;
+  --ink: #15262b;
+  --muted: #47595d;
+  --metal: #22383f;
+  --metal-light: #35515a;
+  --socket: #0b1518;
+  --label: #e6efec;
+  --led-off: #4d666d;
+  --led-ok: #5cf08a;
+  --led-late: #ffc34d;
+  --led-bad: #ff6b57;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  padding: 40px 20px;
+  background: var(--page);
+  color: var(--ink);
+  font-family: Bahnschrift, "DIN Alternate", "Segoe UI", sans-serif;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+main { max-width: 860px; margin: 0 auto; }
+
+h1 { margin: 0; font-size: 44px; line-height: 1.1; }
+header p { margin: 8px 0 0; color: var(--muted); }
+
+.question { min-height: 190px; margin-top: 40px; }
+.progress { margin: 0; color: var(--muted); }
+h2 { margin: 4px 0 8px; font-size: 28px; line-height: 1.25; }
+.answer { margin: 0; max-width: 62ch; }
+
+/* Корпус коммутатора */
+.switch {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 14px;
+  padding: 24px;
+  background: var(--metal);
+  border-radius: 8px;
+}
+
+.port {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 10px 6px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--label);
+  font: inherit;
+  cursor: pointer;
+}
+.port:hover { background: var(--metal-light); }
+.port:focus-visible, .next:focus-visible { outline: 3px solid var(--led-late); outline-offset: 2px; }
+
+.led { width: 22px; height: 7px; border-radius: 2px; background: var(--led-off); }
+
+/* Разъём RJ-45: прямоугольник с вырезом под защёлку */
+.socket {
+  width: 58px;
+  height: 46px;
+  background: var(--socket);
+  clip-path: polygon(0 0, 100% 0, 100% 72%, 74% 72%, 74% 100%, 26% 100%, 26% 72%, 0 72%);
+}
+
+.port.ok .led { background: var(--led-ok); box-shadow: 0 0 10px var(--led-ok); }
+.port.late .led { background: var(--led-late); box-shadow: 0 0 10px var(--led-late); }
+.port.bad .led { background: var(--led-bad); box-shadow: 0 0 10px var(--led-bad); }
+
+.next {
+  margin-top: 24px;
+  padding: 12px 28px;
+  border: 0;
+  border-radius: 5px;
+  background: var(--ink);
+  color: var(--label);
+  font: inherit;
+  cursor: pointer;
+}
+.next:hover { background: var(--metal-light); }
+
+/* Телефон */
+@media (max-width: 640px) {
+  body { padding: 24px 14px; }
+  h1 { font-size: 36px; }
+  h2 { font-size: 23px; }
+  .question { min-height: 230px; margin-top: 28px; }
+  .switch { grid-template-columns: repeat(3, 1fr); padding: 14px; gap: 8px; }
+}

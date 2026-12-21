@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Доставь пакет</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <h1>Доставь пакет</h1>
+    <p class="help">Переходи с кабеля на кабель, обходи файрволы и собирай данные.</p>
+
+    <div class="stats">
+      <p>Счёт: <b id="score">0</b></p>
+      <p>Рекорд: <b id="best">0</b></p>
+    </div>
+
+    <div class="screen">
+      <canvas id="game" aria-label="Игровое поле"></canvas>
+      <div class="overlay" id="overlay">
+        <p id="message">Компьютер: стрелки вверх и вниз.<br>Телефон: нажимай выше или ниже пакета.</p>
+        <button id="play" type="button">Играть</button>
+      </div>
+    </div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
